@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Panduan NIB & Izin Usaha OSS untuk UMKM</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 16mm 16mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    color: #1a1a1a; font-size: 10.5pt; line-height: 1.55; margin: 0;
+  }
+  h1, h2, h3 { color: #0b3d2e; line-height: 1.2; }
+  h2 { font-size: 16pt; border-bottom: 2px solid #14695a; }
+  .page { page-break-after: always; padding: 0; }
+  .page:last-child { page-break-after: auto; }
+  /* Cover */
+  .cover {
+    height: 247mm; display: flex; flex-direction: column;
+    justify-content: center; text-align: center;
+    background: linear-gradient(135deg, #0b3d2e 0%, #14695a 100%);
+    color: #fff; margin: -18mm -16mm 0 -16mm; padding: 0 24mm;
+  }
+  .cover .kicker { letter-spacing: 3px; font-size: 11pt; opacity: .85; text-transform: uppercase; }
+  .cover h1 { color: #fff; font-size: 30pt; margin: 14px 0; }
+  .cover .sub { font-size: 13pt; opacity: .9; max-width: 130mm; margin: 0 auto; }
+  .cover .badge {
+    margin-top: 32px; display: inline-block; border: 1px solid rgba(255,255,255,.5);
+    border-radius: 30px; padding: 8px 22px; font-size: 10pt;
+  }
+  .cover .foot { position: absolute; bottom: 22mm; left: 0; right: 0; font-size: 9pt; opacity: .7; }
+  /* Content blocks */
+  .section-head { color: #14695a; font-weight: 700; font-size: 9pt; letter-spacing: 2px; text-transform: uppercase; margin-top: 4px; }
+  h2.sec { font-size: 18pt; margin: 2px 0 14px; border-bottom: 3px solid #14695a; padding-bottom: 6px; }
+  h3 { font-size: 12.5pt; margin: 18px 0 6px; color: #0b3d2e; }
+  p { margin: 6px 0; }
+  ul, ol { margin: 6px 0 6px 18px; padding: 0; }
+  li { margin: 4px 0; }
+  .lead { font-size: 11.5pt; color: #333; }
+  .box {
+    background: #f1f7f4; border-left: 4px solid #14695a;
+    padding: 10px 14px; margin: 12px 0; border-radius: 4px; font-size: 10pt;
+  }
+  .warn { background: #fff5ec; border-left-color: #d9772b; }
+  .tip { background: #eef4ff; border-left-color: #2b66d9; }
+  .checklist { list-style: none; margin-left: 0; }
+  .checklist li { padding-left: 26px; position: relative; margin: 7px 0; }
+  .checklist li:before {
+    content: "☐"; position: absolute; left: 0; top: -1px;
+    font-size: 14pt; color: #14695a;
+  }
+  .screen {
+    border: 1.5px dashed #b7c9c2; background: #f7faf9; border-radius: 6px;
+    padding: 14px; margin: 14px 0; font-size: 9.5pt; color: #4a5a55;
+  }
+  .screen .label { font-weight: 700; color: #14695a; font-size: 8.5pt; letter-spacing: 1px; text-transform: uppercase; }
+  .screen .frame {
+    border: 1px solid #cdd9d4; background: #fff; border-radius: 4px;
+    padding: 12px; margin-top: 8px; font-family: "SF Mono", Menlo, monospace; font-size: 8.5pt; line-height: 1.5;
+  }
+  .step {
+    display: flex; gap: 12px; margin: 16px 0; align-items: flex-start;
+  }
+  .step .num {
+    flex: 0 0 30px; height: 30px; background: #14695a; color: #fff;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 13pt;
+  }
+  .step .body { flex: 1; }
+  .step .body h4 { margin: 2px 0 4px; font-size: 11.5pt; color: #0b3d2e; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 9.5pt; }
+  th, td { border: 1px solid #d3ddd9; padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: #14695a; color: #fff; font-weight: 600; }
+  tr:nth-child(even) td { background: #f6faf8; }
+  .toc li { margin: 8px 0; font-size: 11pt; }
+  .toc .num { display: inline-block; width: 26px; color: #14695a; font-weight: 700; }
+  code { background: #eef2f0; padding: 1px 5px; border-radius: 3px; font-size: 9pt; }
+  .qa { margin: 12px 0; }
+  .qa .q { font-weight: 700; color: #0b3d2e; }
+  .qa .a { margin: 3px 0 0; color: #333; }
+  .footer-note { font-size: 8.5pt; color: #888; margin-top: 20px; border-top: 1px solid #ddd; padding-top: 8px; }
+  .pill { display:inline-block; background:#14695a; color:#fff; border-radius:20px; padding:2px 10px; font-size:8pt; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<div class="page">
+  <div class="cover">
+    <div class="kicker">Panduan UMKM 2026</div>
+    <h1>Cara Mendaftar NIB &amp; Izin Usaha di OSS</h1>
+    <div class="sub">Langkah demi langkah untuk pelaku usaha mikro &amp; kecil — makanan rumahan, jasa, dan toko online. Tanpa istilah ribet.</div>
+    <div class="badge">oss.go.id · OSS Berbasis Risiko (RBA) · Bahasa sederhana</div>
+    <div class="foot">Panduan mandiri · Bukan dokumen resmi pemerintah · Disusun mengacu alur sistem OSS RBA</div>
+  </div>
+</div>
+
+<!-- ============ TOC ============ -->
+<div class="page">
+  <div class="section-head">Daftar Isi</div>
+  <h2 class="sec">Apa yang akan Anda pelajari</h2>
+  <ol class="toc" style="list-style:none; margin-left:0;">
+    <li><span class="num">1.</span> Apa itu NIB &amp; kenapa wajib</li>
+    <li><span class="num">2.</span> Checklist dokumen sebelum buka OSS</li>
+    <li><span class="num">3.</span> Walkthrough OSS RBA langkah demi langkah</li>
+    <li><span class="num">4.</span> Error umum &amp; solusinya</li>
+    <li><span class="num">5.</span> Setelah NIB terbit — langkah berikutnya</li>
+    <li><span class="num">6.</span> FAQ singkat</li>
+    <li><span class="num">7.</span> Lembar checklist printable</li>
+  </ol>
+  <div class="box tip">
+    <strong>Cara pakai panduan ini:</strong> Baca Bagian 2 dulu dan siapkan semua dokumen. Setelah lengkap, buka <code>oss.go.id</code> sambil mengikuti Bagian 3. Pendaftaran NIB untuk usaha mikro biasanya selesai dalam 20–40 menit jika dokumen sudah siap.
+  </div>
+  <div class="box warn">
+    <strong>Penting:</strong> Tampilan portal OSS bisa berubah sewaktu-waktu. Panduan ini menjelaskan <em>alur dan logika</em> setiap langkah, bukan sekadar posisi tombol — jadi tetap relevan walau tata letak situs sedikit berbeda.
+  </div>
+</div>
+
+<!-- ============ BAGIAN 1 ============ -->
+<div class="page">
+  <div class="section-head">Bagian 1</div>
+  <h2 class="sec">Apa itu NIB &amp; kenapa wajib</h2>
+  <p class="lead">NIB (Nomor Induk Berusaha) adalah nomor identitas tunggal untuk usaha Anda — seperti "KTP" untuk bisnis. Diterbitkan lewat sistem OSS (Online Single Submission) milik pemerintah.</p>
+
+  <h3>Kenapa Anda butuh NIB</h3>
+  <ul>
+    <li><strong>Wajib menurut aturan.</strong> Sejak PP No. 5 Tahun 2021 (Perizinan Berusaha Berbasis Risiko), setiap pelaku usaha — termasuk usaha mikro rumahan — harus punya NIB.</li>
+    <li><strong>Syarat jualan di marketplace.</strong> Tokopedia, Shopee, dan lainnya meminta NIB untuk verifikasi toko/penjual resmi. Tanpa NIB, akun toko bisa terbatas.</li>
+    <li><strong>Pintu ke izin lanjutan.</strong> NIB adalah syarat awal untuk mengurus PIRT (izin pangan rumahan), sertifikat Halal, dan akses program bantuan UMKM (KUR, pelatihan, bantuan modal).</li>
+    <li><strong>Legalitas &amp; kepercayaan.</strong> Usaha ber-NIB lebih dipercaya pembeli, supplier, dan bank.</li>
+  </ul>
+
+  <div class="box">
+    <strong>Kabar baik untuk usaha mikro:</strong> Untuk usaha berisiko rendah (mayoritas UMKM makanan, jasa, dan toko kecil), NIB <em>otomatis sekaligus menjadi izin operasional</em>. Anda tidak perlu izin terpisah untuk mulai berjalan. NIB-nya gratis.
+  </div>
+
+  <h3>Tiga tingkat risiko usaha (versi sederhana)</h3>
+  <table>
+    <tr><th>Tingkat Risiko</th><th>Contoh usaha</th><th>Yang Anda dapat dari OSS</th></tr>
+    <tr><td>Rendah</td><td>Warung makan kecil, jasa cuci, jual baju online, kerajinan</td><td>Cukup <strong>NIB</strong> — langsung boleh beroperasi</td></tr>
+    <tr><td>Menengah</td><td>Produksi makanan skala lebih besar, bengkel</td><td>NIB + Sertifikat Standar (pernyataan mandiri)</td></tr>
+    <tr><td>Tinggi</td><td>Usaha berdampak lingkungan/keselamatan besar</td><td>NIB + Izin yang diverifikasi instansi</td></tr>
+  </table>
+  <p>Panduan ini fokus ke <strong>usaha mikro berisiko rendah</strong> — segmen terbesar UMKM Indonesia.</p>
+</div>
+
+<!-- ============ BAGIAN 2 ============ -->
+<div class="page">
+  <div class="section-head">Bagian 2</div>
+  <h2 class="sec">Checklist dokumen sebelum buka OSS</h2>
+  <p class="lead">Jangan buka portal sebelum ini siap. Menyiapkan dulu = pendaftaran lancar tanpa mandek di tengah jalan.</p>
+
+  <h3>Untuk usaha perorangan / UMK (paling umum)</h3>
+  <ul class="checklist">
+    <li><strong>NIK (KTP) elektronik</strong> yang masih aktif dan terdaftar di Dukcapil. Pastikan data KTP Anda benar.</li>
+    <li><strong>Nomor HP &amp; email aktif</strong> — untuk daftar akun dan menerima kode verifikasi (OTP).</li>
+    <li><strong>NPWP pribadi</strong> (jika sudah punya). Belum punya pun bisa lanjut; sistem dapat mengaitkan dengan NIK.</li>
+    <li><strong>Alamat usaha lengkap</strong> — provinsi, kabupaten/kota, kecamatan, kelurahan/desa, kode pos. Boleh sama dengan alamat rumah untuk usaha rumahan.</li>
+    <li><strong>Kode KBLI</strong> yang sesuai jenis usaha Anda (lihat tabel di bawah — ini paling sering bikin bingung).</li>
+    <li><strong>Perkiraan modal usaha</strong> &amp; jumlah tenaga kerja (boleh hanya diri sendiri).</li>
+  </ul>
+
+  <div class="box warn">
+    <strong>Pastikan KTP &amp; NIK valid dulu.</strong> Penyebab kegagalan #1 adalah NIK tidak terbaca sistem. Jika ragu, cek dulu ke kantor Dukcapil/Disdukcapil bahwa data KTP Anda aktif sebelum mendaftar.
+  </div>
+
+  <h3>Mengenal KBLI — kode jenis usaha Anda</h3>
+  <p>KBLI (Klasifikasi Baku Lapangan Usaha Indonesia) adalah kode 5 digit yang menjelaskan jenis usaha. Anda <strong>harus</strong> memilih kode yang tepat. Berikut kode yang sering dipakai UMKM:</p>
+  <table>
+    <tr><th>KBLI</th><th>Jenis usaha</th></tr>
+    <tr><td>10792</td><td>Industri makanan ringan (keripik, kue kering, camilan)</td></tr>
+    <tr><td>10710</td><td>Industri roti &amp; kue basah</td></tr>
+    <tr><td>56101</td><td>Restoran / rumah makan</td></tr>
+    <tr><td>56210</td><td>Jasa boga / katering</td></tr>
+    <tr><td>47711</td><td>Perdagangan eceran pakaian</td></tr>
+    <tr><td>47919</td><td>Perdagangan eceran via internet (online shop umum)</td></tr>
+    <tr><td>96011</td><td>Jasa laundry / binatu</td></tr>
+    <tr><td>14111</td><td>Industri pakaian jadi (konveksi)</td></tr>
+  </table>
+  <div class="box tip">
+    <strong>Tidak yakin KBLI mana?</strong> Di portal OSS ada kotak pencarian KBLI — ketik kata kunci usaha Anda (mis. "keripik", "katering", "laundry") dan sistem menampilkan kode yang cocok beserta penjelasannya. Pilih yang deskripsinya paling mendekati kegiatan utama Anda. Anda boleh menambahkan lebih dari satu KBLI bila usaha Anda beragam.
+  </div>
+</div>
+
+<!-- ============ BAGIAN 3 (multi-page) ============ -->
+<div class="page">
+  <div class="section-head">Bagian 3</div>
+  <h2 class="sec">Walkthrough OSS RBA — langkah demi langkah</h2>
+  <p class="lead">Ikuti urutan ini sambil membuka <code>oss.go.id</code> di HP atau laptop. Kotak abu-abu menggambarkan tampilan setiap layar.</p>
+
+  <div class="step">
+    <div class="num">1</div>
+    <div class="body">
+      <h4>Buka portal &amp; buat akun</h4>
+      <p>Kunjungi <code>https://oss.go.id</code>. Klik tombol <strong>Daftar</strong> di pojok kanan atas. Pilih skala usaha <strong>UMK (Usaha Mikro &amp; Kecil)</strong> — ini jalur tercepat untuk usaha perorangan.</p>
+      <div class="screen">
+        <span class="label">📱 Layar: Halaman Daftar</span>
+        <div class="frame">
+[ oss.go.id ]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ( Masuk )  [ DAFTAR ]<br>
+─────────────────────────────────<br>
+Skala Usaha:&nbsp;&nbsp; ( • ) UMK &nbsp;&nbsp; ( ) Non-UMK<br>
+Jenis Pelaku:&nbsp;&nbsp;( • ) Orang Perseorangan<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[ Lanjut ]
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="num">2</div>
+    <div class="body">
+      <h4>Isi NIK &amp; verifikasi</h4>
+      <p>Masukkan <strong>NIK</strong> (16 digit dari KTP), tanggal lahir, email, dan nomor HP. Sistem mengirim kode OTP ke HP/email — masukkan kode itu untuk verifikasi. Lalu buat <strong>password</strong>.</p>
+      <div class="box warn">Jika muncul "NIK tidak ditemukan", jangan panik — lihat Bagian 4 untuk solusinya.</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="num">3</div>
+    <div class="body">
+      <h4>Login &amp; mulai "Perizinan Berusaha"</h4>
+      <p>Setelah akun aktif, login. Di dashboard, klik menu <strong>Perizinan Berusaha → Permohonan Baru</strong>. Sistem akan menarik data diri Anda secara otomatis dari NIK.</p>
+      <div class="screen">
+        <span class="label">💻 Layar: Dashboard OSS</span>
+        <div class="frame">
+Selamat datang, [Nama Anda]<br>
+─────────────────────────────────<br>
+▸ Perizinan Berusaha&nbsp;&nbsp;&nbsp; [ Permohonan Baru ]<br>
+▸ NIB &amp; Izin Saya<br>
+▸ Pelaporan
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+  <div class="step">
+    <div class="num">4</div>
+    <div class="body">
+      <h4>Lengkapi data usaha</h4>
+      <p>Isi: nama usaha, alamat usaha (sesuai checklist Bagian 2), perkiraan modal, dan jumlah tenaga kerja. Untuk usaha rumahan, alamat usaha boleh sama dengan alamat tempat tinggal.</p>
+      <div class="screen">
+        <span class="label">💻 Layar: Data Usaha</span>
+        <div class="frame">
+Nama Usaha:&nbsp;&nbsp;&nbsp;&nbsp; [ Keripik Bu Sari ........ ]<br>
+Alamat Usaha:&nbsp;&nbsp; [ Jl. Melati No.5, ... ]<br>
+Prov/Kab/Kec:&nbsp;&nbsp; [ pilih dari dropdown ]<br>
+Modal Usaha:&nbsp;&nbsp;&nbsp; [ Rp 5.000.000 ......... ]<br>
+Tenaga Kerja:&nbsp;&nbsp; [ 1 ]
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="num">5</div>
+    <div class="body">
+      <h4>Pilih KBLI (jenis kegiatan usaha)</h4>
+      <p>Klik <strong>Tambah Bidang Usaha</strong>. Ketik kata kunci usaha Anda di kotak pencarian KBLI (mis. "keripik"), lalu pilih kode yang muncul. Isi detail kecil yang diminta (mis. perkiraan luas tempat usaha). Anda bisa menambah lebih dari satu KBLI.</p>
+      <div class="screen">
+        <span class="label">💻 Layar: Pemilihan KBLI</span>
+        <div class="frame">
+Cari KBLI: [ keripik___________ ] 🔍<br>
+─────────────────────────────────<br>
+( • ) 10792 — Industri makanan ringan<br>
+( &nbsp; ) 10794 — Industri kerupuk &amp; sejenis<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[ Tambahkan ]
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="num">6</div>
+    <div class="body">
+      <h4>Centang pernyataan mandiri</h4>
+      <p>Untuk usaha risiko rendah, Anda hanya perlu menyetujui beberapa <strong>pernyataan mandiri</strong> (mis. kesediaan memenuhi standar keselamatan/kebersihan dasar, kebenaran data). Baca, lalu centang.</p>
+      <div class="box tip">Pernyataan ini berarti Anda berjanji menjalankan usaha sesuai aturan. Tidak ada inspeksi di awal untuk risiko rendah — kepercayaan dulu, pengawasan kemudian.</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="num">7</div>
+    <div class="body">
+      <h4>Periksa &amp; terbitkan NIB</h4>
+      <p>Sistem menampilkan ringkasan. Periksa semua data sekali lagi. Klik <strong>Terbitkan / Proses NIB</strong>. Untuk risiko rendah, NIB terbit <strong>seketika</strong>.</p>
+      <div class="screen">
+        <span class="label">✅ Layar: NIB Terbit</span>
+        <div class="frame">
+✓ NIB Anda telah terbit!<br>
+─────────────────────────────────<br>
+NIB: 12 06 25 01 2 34 5678<br>
+Nama: Keripik Bu Sari<br>
+&nbsp;&nbsp;&nbsp;[ Unduh NIB (PDF) ]&nbsp;&nbsp;[ Cetak ]
+        </div>
+      </div>
+      <p><strong>Unduh dan simpan PDF NIB Anda.</strong> File ini yang Anda pakai untuk verifikasi marketplace, bank, dan izin lanjutan.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ BAGIAN 4 ============ -->
+<div class="page">
+  <div class="section-head">Bagian 4</div>
+  <h2 class="sec">Error umum &amp; solusinya</h2>
+  <p class="lead">Hampir semua kendala pendaftaran masuk salah satu dari ini. Cari pesan yang mirip dengan yang Anda lihat.</p>
+
+  <h3>"NIK tidak ditemukan" / "Data tidak sesuai Dukcapil"</h3>
+  <ul>
+    <li>Cek ketik ulang NIK — harus 16 digit, tanpa spasi.</li>
+    <li>Pastikan tanggal lahir &amp; nama sesuai persis dengan KTP.</li>
+    <li>Jika tetap gagal: data KTP Anda mungkin belum sinkron di pusat. Datang ke <strong>Disdukcapil</strong> setempat, minta cek &amp; aktivasi data NIK Anda, lalu coba lagi.</li>
+  </ul>
+
+  <h3>"KBLI tidak sesuai" / bingung pilih kode</h3>
+  <ul>
+    <li>Gunakan kotak pencarian — ketik aktivitas, bukan nama produk. Mis. cari "makanan ringan", bukan merek camilan Anda.</li>
+    <li>Untuk makanan olahan rumahan, <code>10792</code> umumnya cocok. Untuk online shop umum, <code>47919</code>.</li>
+    <li>Pilih KBLI yang menggambarkan <strong>kegiatan utama</strong>. Boleh tambah KBLI lain untuk kegiatan sampingan.</li>
+  </ul>
+
+  <h3>OTP tidak masuk</h3>
+  <ul>
+    <li>Tunggu 1–2 menit, cek folder spam (untuk email).</li>
+    <li>Pastikan nomor HP aktif &amp; ada sinyal. Klik "Kirim ulang kode".</li>
+    <li>Hindari jam sibuk portal (siang hari kerja) bila server lambat — coba pagi atau malam.</li>
+  </ul>
+
+  <h3>Portal lambat / halaman gagal dimuat</h3>
+  <ul>
+    <li>Gunakan browser terbaru (Chrome) di laptop untuk pendaftaran pertama — lebih stabil dari HP.</li>
+    <li>Hapus cache atau coba mode penyamaran (incognito).</li>
+    <li>Server OSS paling ramai jam 09.00–15.00. Coba di luar jam itu.</li>
+  </ul>
+
+  <h3>Lupa password</h3>
+  <ul>
+    <li>Klik "Lupa Password" di halaman login — tautan reset dikirim ke email terdaftar.</li>
+    <li>Jika email tidak masuk, cek spam; jika email lama tak terpakai, hubungi layanan bantuan OSS.</li>
+  </ul>
+
+  <div class="box tip">
+    <strong>Butuh bantuan resmi?</strong> OSS punya layanan kontak (telepon &amp; live chat) di situsnya. Untuk masalah data kependudukan, Disdukcapil adalah jawabannya — bukan OSS.
+  </div>
+</div>
+
+<!-- ============ BAGIAN 5 ============ -->
+<div class="page">
+  <div class="section-head">Bagian 5</div>
+  <h2 class="sec">Setelah NIB terbit — langkah berikutnya</h2>
+  <p class="lead">NIB baru permulaan. Berikut langkah yang membuat usaha Anda makin kuat &amp; siap jualan.</p>
+
+  <div class="step">
+    <div class="num">A</div>
+    <div class="body">
+      <h4>Daftar / verifikasi toko di marketplace</h4>
+      <p>Buka pengaturan toko di Tokopedia/Shopee → bagian verifikasi/legalitas → unggah NIB. Toko terverifikasi biasanya dapat lencana kepercayaan &amp; akses fitur lebih.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="num">B</div>
+    <div class="body">
+      <h4>Urus PIRT (khusus usaha makanan/minuman olahan)</h4>
+      <p>PIRT (Pangan Industri Rumah Tangga) adalah izin edar untuk makanan kemasan rumahan. Diurus lewat OSS / Dinas Kesehatan setempat, biasanya disertai penyuluhan keamanan pangan singkat. Wajib jika Anda menjual makanan kemasan ber-label.</p>
+      <div class="box">Camilan/keripik/kue kering kemasan untuk dijual luas → butuh PIRT. Makanan siap saji yang langsung dimakan (warung) → umumnya tidak perlu PIRT.</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="num">C</div>
+    <div class="body">
+      <h4>Sertifikat Halal (BPJPH)</h4>
+      <p>Untuk produk makanan/minuman, sertifikasi Halal makin menjadi syarat pasar. Ada jalur <strong>Self-Declare gratis</strong> untuk usaha mikro dengan produk sederhana lewat aplikasi BPJPH. NIB adalah salah satu syaratnya.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="num">D</div>
+    <div class="body">
+      <h4>Akses program &amp; pembiayaan UMKM</h4>
+      <p>Dengan NIB, Anda bisa mengajukan <strong>KUR</strong> (Kredit Usaha Rakyat) berbunga rendah, ikut pelatihan UMKM pemerintah, dan masuk program bantuan. Tanyakan ke bank penyalur KUR.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="num">E</div>
+    <div class="body">
+      <h4>Rapikan administrasi &amp; pelaporan</h4>
+      <p>Simpan NIB, catat penjualan, dan lakukan <strong>pelaporan LKPM</strong> berkala (laporan kegiatan usaha) bila diminta — bisa lewat dashboard OSS. Administrasi rapi memudahkan saat butuh pinjaman atau naik kelas usaha.</p>
+    </div>
+  </div>
+
+  <div class="box tip">
+    <strong>Urutan praktis:</strong> NIB → verifikasi marketplace → (jika makanan) PIRT → Halal self-declare → ajukan KUR bila butuh modal. Kerjakan bertahap, satu per satu.
+  </div>
+</div>
+
+<!-- ============ BAGIAN 6 FAQ ============ -->
+<div class="page">
+  <div class="section-head">Bagian 6</div>
+  <h2 class="sec">FAQ singkat</h2>
+
+  <div class="qa"><p class="q">Apakah bikin NIB bayar?</p><p class="a">Tidak. Penerbitan NIB lewat OSS gratis. Hati-hati terhadap calo yang menawarkan jasa berbayar untuk hal yang sebenarnya gratis &amp; bisa Anda lakukan sendiri dengan panduan ini.</p></div>
+
+  <div class="qa"><p class="q">Saya jualan online dari rumah, apa tetap wajib NIB?</p><p class="a">Ya. Skala sekecil apa pun, usaha resmi wajib NIB sejak PP 5/2021. Dan marketplace besar meminta NIB untuk verifikasi penjual.</p></div>
+
+  <div class="qa"><p class="q">Belum punya NPWP, bisa lanjut?</p><p class="a">Umumnya bisa untuk UMK perorangan — sistem dapat mengaitkan dengan NIK. Namun memiliki NPWP tetap dianjurkan untuk urusan pajak &amp; perbankan ke depan.</p></div>
+
+  <div class="qa"><p class="q">Berapa lama prosesnya?</p><p class="a">Jika dokumen siap, pendaftaran 20–40 menit dan NIB risiko rendah terbit seketika.</p></div>
+
+  <div class="qa"><p class="q">Satu usaha boleh punya beberapa KBLI?</p><p class="a">Boleh. Pilih satu kegiatan utama, lalu tambahkan KBLI lain untuk kegiatan pendukung.</p></div>
+
+  <div class="qa"><p class="q">NIB hilang / lupa nomornya?</p><p class="a">Login ke OSS, buka menu "NIB &amp; Izin Saya", unduh ulang PDF-nya kapan saja.</p></div>
+
+  <div class="qa"><p class="q">Alamat usaha beda dengan KTP, masalah?</p><p class="a">Tidak masalah. Isi alamat usaha yang sebenarnya. Untuk usaha rumahan, boleh sama dengan alamat tinggal.</p></div>
+
+  <div class="qa"><p class="q">Apakah NIB perlu diperpanjang?</p><p class="a">NIB berlaku selama usaha berjalan. Yang perlu Anda jaga adalah pelaporan berkala (LKPM) dan memperbarui data bila ada perubahan usaha.</p></div>
+
+  <div class="footer-note">
+    Disclaimer: Panduan ini disusun mandiri untuk membantu UMKM memahami alur pendaftaran NIB di OSS RBA, mengacu pada ketentuan PP No. 5 Tahun 2021. Ini bukan dokumen resmi pemerintah dan bukan nasihat hukum. Tampilan portal &amp; ketentuan teknis dapat berubah; selalu rujuk informasi resmi di oss.go.id.
+  </div>
+</div>
+
+<!-- ============ BAGIAN 7 CHECKLIST ============ -->
+<div class="page">
+  <div class="section-head">Bagian 7 · Printable</div>
+  <h2 class="sec">Lembar Checklist Pendaftaran NIB</h2>
+  <p class="lead">Cetak halaman ini. Centang sebelum &amp; selama mendaftar.</p>
+
+  <h3>Sebelum buka OSS — siapkan dokumen</h3>
+  <ul class="checklist">
+    <li>KTP / NIK elektronik aktif (data benar di Dukcapil)</li>
+    <li>Nomor HP aktif (untuk OTP)</li>
+    <li>Email aktif (untuk akun &amp; verifikasi)</li>
+    <li>NPWP pribadi (jika ada)</li>
+    <li>Alamat usaha lengkap (prov/kab/kec/kel/kode pos)</li>
+    <li>Kode KBLI sudah dipilih: __________________</li>
+    <li>Perkiraan modal usaha: Rp __________________</li>
+    <li>Jumlah tenaga kerja: __________</li>
+  </ul>
+
+  <h3>Saat mendaftar di OSS</h3>
+  <ul class="checklist">
+    <li>Daftar akun (skala UMK, orang perseorangan)</li>
+    <li>Verifikasi NIK + OTP berhasil</li>
+    <li>Buat &amp; simpan password</li>
+    <li>Isi data usaha (nama, alamat, modal, tenaga kerja)</li>
+    <li>Pilih KBLI yang sesuai</li>
+    <li>Centang pernyataan mandiri</li>
+    <li>Periksa ringkasan &amp; terbitkan NIB</li>
+    <li><strong>Unduh &amp; simpan PDF NIB</strong></li>
+  </ul>
+
+  <h3>Setelah NIB terbit</h3>
+  <ul class="checklist">
+    <li>Verifikasi toko marketplace pakai NIB</li>
+    <li>Urus PIRT (jika jual makanan kemasan)</li>
+    <li>Daftar Halal self-declare (jika produk makanan)</li>
+    <li>Ajukan KUR bila butuh modal</li>
+    <li>Catat jadwal pelaporan LKPM</li>
+  </ul>
+
+  <div class="box" style="margin-top:24px; text-align:center;">
+    <span class="pill">Selesai semua? Usaha Anda kini resmi &amp; siap berkembang.</span>
+  </div>
+</div>
+
+</body>
+</html>
